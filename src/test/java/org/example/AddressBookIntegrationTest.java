@@ -33,7 +33,7 @@ class AddressBookIntegrationTest {
         BuddyInfo homer = new BuddyInfo();
         homer.setName("Homer");
         homer.setNumber("41");
-        homer.setAddress("7411 Evergreen");
+        homer.setAddress("741 Evergreen");
 
         HttpEntity<BuddyInfo> buddyReq = new HttpEntity<>(homer, headers);
         ResponseEntity<BuddyInfo> buddyResp =
