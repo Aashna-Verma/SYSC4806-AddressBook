@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Address Book [[${book.id}]]</title>
+    <style>
+        body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+        h1 { margin-bottom: .25rem; }
+        small { color: #666; }
+        ul { padding-left: 1.25rem; }
+        li { margin: .25rem 0; }
+        .empty { color: #888; font-style: italic; }
+    </style>
+</head>
+
+<body>
+<h1>Address Book <span th:text="${book.id}">1</span></h1>
+<small th:text="'Buddies: ' + ${#lists.size(buddies)}">Buddies: 0</small>
+
+<div th:if="${#lists.isEmpty(buddies)}" class="empty">No buddies yet.</div>
+<ul th:if="${!#lists.isEmpty(buddies)}">
+    <li th:each="b : ${buddies}">
+        <strong th:text="${b.name}">Name</strong>
+        <span th:text="' — ' + ${b.number}"> — 000</span>
+        <span th:text="' — ' + ${b.address}"> — Somewhere</span>
+    </li>
+</ul>
+</body>
+</html>
